@@ -48,7 +48,8 @@ pip install -q flaky pytest-timeout pytest-xdist
 echo "=== phase 1: non-mx, parallel ===" >&2
 pytest -n4 --doctest-modules --ignore test/nursery --ignore test/mx test
 echo "=== phase 2: test/mx, serial ===" >&2
-pytest test/mx
+# ponytail: pyproject timeout=60 is too tight for some model accuracy tests in Docker; 180 until we split a faster gate.
+pytest --timeout=180 test/mx
 EOS
 fi
 
